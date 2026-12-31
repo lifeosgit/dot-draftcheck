@@ -1,0 +1,32 @@
+[
+  {
+    "card": "panel-r2",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "FAIL",
+    "errors": 2,
+    "reviews": 0,
+    "issues": [
+      {
+        "code": "QUANTITY_MISMATCH",
+        "severity": "error",
+        "rule": "width",
+        "message": "Expected 8 in.",
+        "line": 1,
+        "column": 1,
+        "match": "4 inches",
+        "excerpt": "4 inches wide, 8 inches deep."
+      },
+      {
+        "code": "QUANTITY_MISMATCH",
+        "severity": "error",
+        "rule": "depth",
+        "message": "Expected 4 in.",
+        "line": 1,
+        "column": 16,
+        "match": "8 inches",
+        "excerpt": "4 inches wide, 8 inches deep."
+      }
+    ]
+  }
+]

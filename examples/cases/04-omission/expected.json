@@ -1,0 +1,22 @@
+[
+  {
+    "card": "bookend-r1",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "FAIL",
+    "errors": 1,
+    "reviews": 0,
+    "issues": [
+      {
+        "code": "MISSING_DEFECT",
+        "severity": "error",
+        "rule": "base",
+        "message": "Include 'missing felt pad' or an approved alias.",
+        "line": null,
+        "column": null,
+        "match": null,
+        "excerpt": null
+      }
+    ]
+  }
+]

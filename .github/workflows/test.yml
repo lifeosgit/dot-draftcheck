@@ -1,0 +1,21 @@
+name: Offline regression tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check vocabulary and run examples
+        run: |
+          python3 tools/sync_ui.py --check
+          python3 -m unittest discover -s tests -v
+          python3 -m dot_draftcheck examples/bookend.json examples/bookend-fixed.txt

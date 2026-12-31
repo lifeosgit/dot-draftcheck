@@ -1,0 +1,22 @@
+[
+  {
+    "card": "panel-r2",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "REVIEW",
+    "errors": 0,
+    "reviews": 1,
+    "issues": [
+      {
+        "code": "AMBIGUOUS_QUANTITY",
+        "severity": "review",
+        "rule": null,
+        "message": "Add a label to identify width, depth.",
+        "line": 1,
+        "column": 10,
+        "match": "8 in",
+        "excerpt": "Panel is 8 in."
+      }
+    ]
+  }
+]

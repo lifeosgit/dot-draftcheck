@@ -1,0 +1,22 @@
+[
+  {
+    "card": "bookend-r1",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "REVIEW",
+    "errors": 0,
+    "reviews": 1,
+    "issues": [
+      {
+        "code": "UNCERTAIN_FACT",
+        "severity": "review",
+        "rule": "origin",
+        "message": "Evidence is unknown.",
+        "line": 4,
+        "column": 1,
+        "match": "Handmade",
+        "excerpt": "Handmade."
+      }
+    ]
+  }
+]

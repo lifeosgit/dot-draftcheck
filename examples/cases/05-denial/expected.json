@@ -1,0 +1,22 @@
+[
+  {
+    "card": "bookend-r1",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "FAIL",
+    "errors": 1,
+    "reviews": 0,
+    "issues": [
+      {
+        "code": "DEFECT_DENIED",
+        "severity": "error",
+        "rule": "base",
+        "message": "Check disclosed defects base.",
+        "line": 4,
+        "column": 1,
+        "match": "No defects",
+        "excerpt": "No defects."
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "card": "bookend-r1",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "REVIEW",
+    "errors": 0,
+    "reviews": 1,
+    "issues": [
+      {
+        "code": "REVIEW_PHRASE",
+        "severity": "review",
+        "rule": null,
+        "message": "Verify this claim manually.",
+        "line": 4,
+        "column": 1,
+        "match": "Rare",
+        "excerpt": "Rare find."
+      }
+    ]
+  }
+]

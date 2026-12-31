@@ -1,0 +1,32 @@
+[
+  {
+    "card": "meter-r1",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "FAIL",
+    "errors": 1,
+    "reviews": 1,
+    "issues": [
+      {
+        "code": "UNBOUND_NUMBER",
+        "severity": "review",
+        "rule": null,
+        "message": "Check this number and its unit.",
+        "line": 1,
+        "column": 10,
+        "match": "27.5",
+        "excerpt": "Reading: 27.5 °F."
+      },
+      {
+        "code": "MISSING_VALUE",
+        "severity": "error",
+        "rule": "reading",
+        "message": "Include the verified value '-2.5 °C'.",
+        "line": null,
+        "column": null,
+        "match": null,
+        "excerpt": null
+      }
+    ]
+  }
+]

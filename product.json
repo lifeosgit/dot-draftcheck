@@ -1,0 +1,16 @@
+{
+  "id": "DOT-DRAFTCHECK-01",
+  "name": "Dot DraftCheck",
+  "portfolio": "Dot Ecosystem",
+  "role": "Standalone offline draft checker",
+  "version": "0.2.0",
+  "license": "MIT",
+  "repository": "https://github.com/lifeosgit/dot-draftcheck",
+  "repository_id": 1518861262,
+  "entrypoints": {"quick": "DraftCheck.html", "full": "python -m dot_draftcheck"},
+  "input": "Human-supplied rules and text drafts",
+  "output": "Local findings for the reviewer",
+  "publication_authorized": false,
+  "runtime_integration": "standalone",
+  "acceptance": "python -m unittest discover -s tests"
+}

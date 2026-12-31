@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Dot DraftCheck · Offline quick check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#122d2a;font:16px/1.45 system-ui,sans-serif}
+header,main{width:min(1160px,94%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:19px 0 15px;border-bottom:1px solid #cfd9d4}
+.brand{font-size:22px;font-weight:750;letter-spacing:-1px;display:flex;align-items:center;gap:9px}
+.logo{display:inline-grid;place-items:center;background:#105849;color:#cafc84;width:32px;height:32px;border-radius:10px;font-size:22px}
+.tag{font-size:12px;letter-spacing:1.2px;font-weight:750;text-transform:uppercase;color:#366258}
+h1{font-size:clamp(29px,3.1vw,43px);line-height:1.1;letter-spacing:-1.5px;margin:20px 0 7px}p{margin:0;color:#45605b}h2{font-size:19px;margin:0;letter-spacing:-.5px}
+.cards{display:grid;grid-template-columns:1fr 1.15fr 1.08fr;gap:14px;margin:20px 0 14px}
+section{background:white;border:1px solid #d9dfd8;border-radius:16px;padding:20px;min-width:0}.num{font-size:12px;font-weight:700;letter-spacing:1px;color:#497166;margin-right:7px;vertical-align:2px}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}
+button,textarea,select,input{font:inherit;color:inherit}textarea,select,input{border:1px solid #c3d0c8;background:#fafbf8;width:100%;border-radius:8px;padding:8px 10px;font-size:15px;display:block}
+textarea{resize:vertical;line-height:1.55}#draft{font-size:18px;line-height:1.7;min-height:181px;margin-top:14px;padding:14px}
+button{border:1px solid #a7bdb3;background:white;font-size:14px;font-weight:650;padding:10px 14px;border-radius:9px;cursor:pointer}
+button:hover{background:#e2f1e8}button:focus-visible,textarea:focus,select:focus,input:focus{outline:3px solid #65ac95;outline-offset:1px}
+.main{background:#105849;border-color:#105849;color:white;width:100%;margin:13px 0;font-size:16px;padding:12px}.main:hover{background:#09392f}
+.minor{font-size:13px;color:#46645e}#out{background:#133d35;color:white;border-color:#133d35}#out .num,#out p{color:#c0dbd2}
+#badge{margin:15px 0 10px;font-weight:750;font-size:25px;letter-spacing:-.7px;color:#eaf7ec}
+#badge.fail{color:#ffbe97}#badge.pass{color:#c6fa87}#badge.review{color:#ffe3a1}
+.finding{display:block;text-align:left;background:#214e45;color:#fff;width:100%;border:1px solid #41685f;padding:10px 12px;margin:8px 0;font-weight:500;overflow-wrap:anywhere}
+.finding:hover{background:#305f54}.finding small{display:block;font-size:12px;color:#ffc49d;font-weight:bold;margin-bottom:2px;letter-spacing:.3px}
+#out p{font-size:14px}details{margin-top:12px}summary{font-size:14px;font-weight:650;cursor:pointer}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}#out{grid-column:1/-1}}
+@media(max-width:610px){.cards{grid-template-columns:1fr}header{padding:13px 0}.brand{font-size:19px}section{padding:16px}.tag{font-size:10px}input,select,textarea{font-size:16px}#draft{min-height:140px}}
+</style>
+<header><div class="brand"><span class="logo" aria-hidden="true">✓</span>Dot DraftCheck</div><span class="tag">● Offline · Quick check</span></header>
+<main>
+<h1>Catch a bad claim before it goes live.</h1>
+<p>Set the facts, paste your draft and check the exact wording. Your text stays in this tab.</p>
+<div class="cards">
+<section><h2><span class="num">01</span>What you know</h2>
+<label for="fact">Required phrase</label><input id="fact" autocomplete="off">
+<label for="defect">Required disclosure</label><input id="defect" autocomplete="off">
+<label for="opposite">Conflicting phrases · one per line</label><textarea id="opposite" rows="2" spellcheck="false"></textarea>
+<label for="stock">Availability</label><select id="stock"><option value="">No stock check</option><option>available</option><option>reserved</option><option>sold</option><option>held</option><option>withdrawn</option><option>unknown</option></select>
+<details id="extra"><summary>More phrases</summary>
+<label for="review">Needs review · one per line</label><textarea id="review" rows="2"></textarea>
+<label for="offers">Extra purchase requests · one per line</label><textarea id="offers" rows="2"></textarea>
+</details></section>
+<section><h2><span class="num">02</span>Draft to check</h2>
+<textarea id="draft" rows="5" spellcheck="false" aria-label="Draft to check" placeholder="Type or paste your draft here"></textarea>
+<button class="main" id="check">Check draft &nbsp; →</button>
+<div class="row"><button id="example">Load example</button><button id="clear">Clear all</button></div>
+<p class="minor" style="margin-top:14px">Start with the fictional example or clear all fields to check your own draft.</p></section>
+<section id="out" aria-live="polite"><h2><span class="num">03</span>Findings</h2><div id="badge"></div><div id="list"></div><p id="hint"></p></section>
+</div>
+<div class="row"><p class="minor">Quick check uses literal phrases and English stock rules. For measurements, aliases and custom states, use the Python edition.</p><button id="save">Save rule card ↓</button></div>
+<details><summary>How to use this page</summary>
+<p>Enter the exact wording you expect, then add phrases that would contradict it. Click a line finding to select the matching text. A document finding means a phrase is missing. Review quoted text, paraphrases and negation yourself. This check cannot approve publication. Save the rules as a JSON card for the Python checker. Edits are temporary. Loading the example or clearing the form replaces your inputs.</p></details>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), value=id=>el(id).value.trim();
+const all=["fact","defect","opposite","stock","review","offers","draft"];
+const words=id=>value(id).split(/\n/).map(s=>s.trim()).filter(Boolean);
+const policies=/*POLICY*/{"stock": {"available": ["available", "in stock", "for sale"], "reserved": ["reserved"], "held": ["on hold", "held"], "sold": ["sold", "sold out"], "withdrawn": ["withdrawn", "off the market"], "unknown": ["availability unknown"]}, "denials": ["no defects", "no damage", "no flaws", "nothing missing", "flawless", "defect-free", "perfect condition", "undamaged", "free of defects", "defect free", "damage-free"], "offers": ["buy", "order now", "place an order", "purchase", "make an offer", "message me to buy", "dm to buy", "add to cart", "claim it", "place a bid", "contact me to buy", "available for pickup", "send an offer", "order today", "message me for pickup", "dm me to purchase", "dm me if you want it"]}/*END*/;
+const sample={fact:"One bookend",defect:"Missing felt pad",opposite:"A pair\nAll pads present",stock:"reserved",review:"Handmade",offers:"",draft:"One bookend.\nAll pads present.\nReserved. Buy now!"};
+function state(title,hint,level=""){
+  el("badge").className=level;
+  el("badge").textContent=title;
+  el("list").replaceChildren();
+  el("hint").textContent=hint;
+}
+function reset(data){
+  for(const key of all)el(key).value=data[key]||"";
+  el("extra").open=false;
+  state("Ready to check","Run the check to compare your draft with your rules.");
+}
+function card(){
+  const c={id:"quick-card",facts:[]},bad=words("opposite");
+  for(const key of ["fact","defect"]){
+    if(value(key))c.facts.push({id:key,statement:value(key),required:true,status:"verified",source:"Manual quick check"});
+  }
+  if(value("defect"))c.defects=["defect"];
+  if(bad.length&&!c.facts.length)throw Error("Add a required phrase or disclosure for these conflicts.");
+  if(bad.length)c.facts[0].contradicts=bad;
+  if(value("stock"))c.availability=value("stock");
+  if(value("offers")){
+    if(!c.availability)throw Error("Select an availability for purchase requests.");
+    c.offers=words("offers");
+  }
+  if(value("review"))c.review=words("review");
+  if(!c.facts.length&&!c.availability&&!c.review)throw Error("Add a phrase, a disclosure or an availability first.");
+  for(const list of [bad.concat(c.facts.map(f=>f.statement)),c.review||[],c.offers||[]]){
+    if(new Set(list.map(w=>w.toLowerCase().replace(/\s+/g," "))).size!==list.length)throw Error("Remove duplicate or conflicting rule phrases.");
+  }
+  return c;
+}
+function scan(line,terms,fn){
+  if(!terms.length)return;
+  const escaped=[...terms].sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^$()|[\]{}\\]/g,"\\$&").replace(/\s+/g,"\\s+"));
+  const re=new RegExp("(?<![\\p{L}\\p{N}_])(?:"+escaped.join("|")+")(?![\\p{L}\\p{N}_])","giu");
+  for(const m of line.matchAll(re)){
+    const prefix=line.slice(0,m.index);
+    const neg=/\b(no|not|never|without|isn['’]t|don['’]t|no longer|no longer an?|isn['’]t currently|aren['’]t currently|not currently|not yet|not a|not an|not for)\s+$/i.test(prefix);
+    const maybe=/\b(why not|maybe|possibly|perhaps|about|likely|may be|might be)\s+$/i.test(prefix)||line.slice(m.index+m[0].length).trimStart().startsWith("?");
+    fn(m,neg,maybe);
+  }
+}
+function check(){
+  const c=card(), draft=el("draft").value;
+  if(!draft.trim())throw Error("Enter a draft first.");
+  const issues=[],seen=new Set();
+  let offset=0;
+  draft.split("\n").forEach((line,i)=>{
+    const add=(m,text,review=false)=>issues.push({line:i+1,start:offset+m.index,end:offset+m.index+m[0].length,text,review});
+    for(const fact of c.facts){
+      scan(line,[fact.statement],(m,neg,maybe)=>{
+        if(neg||maybe)add(m,"Check the wording around “"+m[0]+"”.",maybe);
+        else seen.add(fact.id);
+      });
+      scan(line,fact.contradicts||[],(m,n,q)=>add(m,"“"+m[0]+"” conflicts with your rules.",n||q));
+    }
+    if(c.defects)scan(line,policies.denials,(m,n,q)=>add(m,"“"+m[0]+"” may hide the defect.",n||q));
+    if(c.availability){
+      const status=c.availability;
+      scan(line,Object.values(policies.stock).flat(),(m,n,q)=>{
+        const same=policies.stock[status].includes(m[0].toLowerCase().replace(/\s+/g," "));
+        if(same===n||q)add(m,"Check “"+m[0]+"”. Current status is "+status+".",q);
+      });
+      if(status!=="available")scan(line,policies.offers.concat(c.offers||[]),(m,n,q)=>{
+        if(!n||q)add(m,q?"Check the invitation to buy.":"Remove “"+m[0]+"” while the item is "+status+".",q);
+      });
+    }
+    scan(line,c.review||[],m=>add(m,"Verify “"+m[0]+"” with a person.",true));
+    offset+=line.length+1;
+  });
+  for(const f of c.facts)if(!seen.has(f.id))issues.push({text:"Include “"+f.statement+"”."});
+  const level=issues.some(a=>!a.review)?"fail":issues.length?"review":"pass";
+  state(issues.length?issues.length+(issues.length===1?" finding":" findings"):"Checks passed",
+    issues.length?"Select a line to inspect it. Recheck after editing.":"No matching issues. Review meaning and sources before publishing.",level);
+  for(const item of issues){
+    const box=document.createElement(item.line?"button":"div");
+    box.className="finding";
+    const label=document.createElement("small");
+    label.textContent=(item.line?"LINE "+item.line:"DOCUMENT")+(item.review?" · REVIEW":" · FIX");
+    box.append(label,document.createTextNode(item.text));
+    if(item.line)box.onclick=()=>{el("draft").focus();el("draft").setSelectionRange(item.start,item.end);};
+    el("list").append(box);
+  }
+}
+function guarded(fn){try{fn();}catch(e){state("Check your inputs",e.message,"review");}}
+el("check").onclick=()=>guarded(check);
+el("save").onclick=()=>guarded(()=>{
+  const a=document.createElement("a");
+  a.download="quick-card.json";a.href=URL.createObjectURL(new Blob([JSON.stringify(card(),null,2)],{type:"application/json"}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+});
+el("example").onclick=()=>reset(sample);
+el("clear").onclick=()=>reset({});
+for(const key of all)el(key).oninput=()=>state("Draft changed","Run the check again for the current text and rules.");
+reset(sample);
+</script>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "panel-r2",
+  "facts": [],
+  "quantities": [
+    {
+      "id": "width",
+      "value": "8",
+      "units": [
+        "in",
+        "inches"
+      ],
+      "labels": [
+        "width",
+        "wide"
+      ],
+      "source": "Drawing"
+    },
+    {
+      "id": "depth",
+      "value": "4",
+      "units": [
+        "in",
+        "inches"
+      ],
+      "labels": [
+        "depth",
+        "deep"
+      ],
+      "source": "Drawing"
+    }
+  ]
+}

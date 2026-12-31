@@ -1,0 +1,22 @@
+[
+  {
+    "card": "workshop-r4",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "FAIL",
+    "errors": 1,
+    "reviews": 0,
+    "issues": [
+      {
+        "code": "BLOCKED_ACTION",
+        "severity": "error",
+        "rule": "registration",
+        "message": "Action blocked while 'closed'.",
+        "line": 4,
+        "column": 1,
+        "match": "Register now",
+        "excerpt": "Register now."
+      }
+    ]
+  }
+]

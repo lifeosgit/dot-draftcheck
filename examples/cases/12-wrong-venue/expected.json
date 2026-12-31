@@ -1,0 +1,22 @@
+[
+  {
+    "card": "workshop-r4",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "FAIL",
+    "errors": 1,
+    "reviews": 0,
+    "issues": [
+      {
+        "code": "CONTRADICTION",
+        "severity": "error",
+        "rule": "venue",
+        "message": "Expected 'North Hall'.",
+        "line": 4,
+        "column": 9,
+        "match": "West Hall",
+        "excerpt": "Meet at West Hall."
+      }
+    ]
+  }
+]
