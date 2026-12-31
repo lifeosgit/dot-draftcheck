@@ -1,0 +1,27 @@
+{
+  "id": "workshop-r4",
+  "facts": [
+    {
+      "id": "venue",
+      "statement": "North Hall",
+      "contradicts": ["South Hall", "West Hall"],
+      "source": "Venue confirmation",
+      "status": "verified",
+      "required": true
+    }
+  ],
+  "quantities": [
+    {"id": "capacity", "value": "12", "units": ["seats", "places"], "source": "Room plan", "required": true},
+    {"id": "length", "value": "1.5", "units": ["hours", "h"], "source": "Agenda"}
+  ],
+  "states": [
+    {
+      "id": "registration",
+      "current": "closed",
+      "choices": {"closed": ["registration closed", "fully booked"], "open": ["registration open"]},
+      "blocked": {"closed": ["register now", "book a seat"]},
+      "source": "Organizer bulletin",
+      "required": true
+    }
+  ]
+}

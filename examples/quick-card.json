@@ -1,0 +1,1 @@
+{"id":"quick-card","facts":[{"id":"fact","statement":"One bookend","required":true,"status":"verified","source":"Manual quick check","contradicts":["A pair","All pads present"]},{"id":"defect","statement":"Missing felt pad","required":true,"status":"verified","source":"Manual quick check"}],"defects":["defect"],"availability":"reserved","review":["Handmade"]}

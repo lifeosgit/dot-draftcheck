@@ -1,0 +1,15 @@
+{
+  "id": "meter-r1",
+  "facts": [],
+  "quantities": [
+    {
+      "id": "reading",
+      "value": "-2.5",
+      "units": [
+        "°C"
+      ],
+      "source": "Log",
+      "required": true
+    }
+  ]
+}

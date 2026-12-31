@@ -1,0 +1,53 @@
+{
+  "id": "bookend-r1",
+  "availability": "sold",
+  "offers": [
+    "take it home today"
+  ],
+  "facts": [
+    {
+      "id": "count",
+      "statement": "one bookend",
+      "aliases": [
+        "single bookend",
+        "1 bookend"
+      ],
+      "contradicts": [
+        "a pair",
+        "two bookends",
+        "2 bookends",
+        "set of two"
+      ],
+      "source": "Inventory note",
+      "status": "verified",
+      "required": true
+    },
+    {
+      "id": "base",
+      "statement": "missing felt pad",
+      "aliases": [
+        "felt pad is missing",
+        "felt pad missing"
+      ],
+      "contradicts": [
+        "felt pad intact",
+        "all pads present"
+      ],
+      "source": "Inspection of the base",
+      "status": "verified"
+    },
+    {
+      "id": "origin",
+      "statement": "handmade",
+      "status": "unknown",
+      "source": "No maker record"
+    }
+  ],
+  "defects": [
+    "base"
+  ],
+  "review": [
+    "rare",
+    "authentic"
+  ]
+}

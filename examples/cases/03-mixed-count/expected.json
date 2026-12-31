@@ -1,0 +1,22 @@
+[
+  {
+    "card": "bookend-r1",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "FAIL",
+    "errors": 1,
+    "reviews": 0,
+    "issues": [
+      {
+        "code": "CONTRADICTION",
+        "severity": "error",
+        "rule": "count",
+        "message": "Expected 'one bookend'.",
+        "line": 4,
+        "column": 1,
+        "match": "A pair",
+        "excerpt": "A pair for your shelf."
+      }
+    ]
+  }
+]

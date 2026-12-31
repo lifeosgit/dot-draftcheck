@@ -1,0 +1,42 @@
+[
+  {
+    "card": "bookend-r1",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "FAIL",
+    "errors": 3,
+    "reviews": 0,
+    "issues": [
+      {
+        "code": "DEFECT_DENIED",
+        "severity": "error",
+        "rule": "base",
+        "message": "Expected 'missing felt pad'.",
+        "line": 2,
+        "column": 1,
+        "match": "All pads present",
+        "excerpt": "All pads present."
+      },
+      {
+        "code": "BLOCKED_ACTION",
+        "severity": "error",
+        "rule": "@availability",
+        "message": "Action blocked while 'reserved'.",
+        "line": 3,
+        "column": 11,
+        "match": "Buy",
+        "excerpt": "Reserved. Buy now!"
+      },
+      {
+        "code": "MISSING_DEFECT",
+        "severity": "error",
+        "rule": "base",
+        "message": "Include 'missing felt pad' or an approved alias.",
+        "line": null,
+        "column": null,
+        "match": null,
+        "excerpt": null
+      }
+    ]
+  }
+]

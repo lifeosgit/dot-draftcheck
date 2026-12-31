@@ -1,0 +1,19 @@
+{
+  "id": "guide-r1",
+  "facts": [
+    {
+      "id": "format",
+      "statement": "plain text",
+      "aliases": [
+        "UTF-8 text"
+      ],
+      "status": "verified",
+      "source": "Export menu",
+      "contradicts": [
+        "PDF only"
+      ],
+      "required": true
+    }
+  ],
+  "review_unmatched": true
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "card": "workshop-r4",
+    "draft": "draft.txt",
+    "publication_authorized": false,
+    "result": "FAIL",
+    "errors": 2,
+    "reviews": 0,
+    "issues": [
+      {
+        "code": "QUANTITY_MISMATCH",
+        "severity": "error",
+        "rule": "capacity",
+        "message": "Expected 12 seats.",
+        "line": 2,
+        "column": 1,
+        "match": "21 seats",
+        "excerpt": "21 seats, 1.5 hours."
+      },
+      {
+        "code": "MISSING_VALUE",
+        "severity": "error",
+        "rule": "capacity",
+        "message": "Include the verified value '12 seats'.",
+        "line": null,
+        "column": null,
+        "match": null,
+        "excerpt": null
+      }
+    ]
+  }
+]
